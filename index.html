@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 XXX 醫院尾牙 - 新春跨界知識王</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Ma+Shan+Zheng&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE SETUP - 2026 New Year Theme */
+        :root {
+            --primary-red: #d90429;      /* Bright Festive Red */
+            --dark-red: #6a040f;         /* Deep Maroon */
+            --imperial-gold: #ffb703;    /* Bright Gold */
+            --bronze-gold: #d4a373;      /* Muted Gold for borders */
+            --paper-white: #fffdf5;      /* Warm White */
+            --bg-pattern: #8d0801;       /* Background Base */
+            
+            --success-color: #ffb703;    /* Gold for success */
+            --error-red: #370617;        /* Very dark red for error */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Chinese Pattern Background */
+            background-color: var(--bg-pattern);
+            background-image: 
+                radial-gradient(var(--imperial-gold) 1px, transparent 1px),
+                radial-gradient(var(--imperial-gold) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            
+            display: grid;
+            place-items: center;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow: hidden;
+            user-select: none;
+            color: #333;
+        }
+
+        /* Container Frame */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--paper-white);
+            border-radius: 24px;
+            /* Gold Border Effect */
+            border: 8px solid var(--dark-red);
+            box-shadow: 
+                0 0 0 4px var(--imperial-gold), /* Double border */
+                0 30px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-container.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- 1. Title Slide --- */
+        .title-layout {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Red Gradient */
+            background: linear-gradient(135deg, var(--dark-red), var(--primary-red));
+            color: var(--imperial-gold);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Circle */
+        .title-layout::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 2px solid rgba(255, 183, 3, 0.2);
+            border-radius: 50%;
+            animation: spin 60s linear infinite;
+        }
+        
+        .title-layout::after {
+            content: '';
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 2px dashed rgba(255, 183, 3, 0.2);
+            border-radius: 50%;
+            animation: spin 40s linear infinite reverse;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .year-tag {
+            background-color: var(--imperial-gold);
+            color: var(--dark-red);
+            padding: 5px 20px;
+            font-weight: bold;
+            font-size: 24px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .title-layout h1 {
+            font-family: 'Ma Shan Zheng', cursive; /* Chinese Calligraphy Font */
+            font-size: 90px;
+            margin: 10px 0;
+            color: var(--paper-white);
+            text-shadow: 4px 4px 0px var(--dark-red), 0 0 20px rgba(255, 183, 3, 0.5);
+            z-index: 2;
+            line-height: 1.2;
+        }
+        
+        .sub-title {
+            font-size: 36px;
+            color: var(--imperial-gold);
+            font-weight: 500;
+            z-index: 2;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .start-btn {
+            margin-top: 60px;
+            padding: 15px 60px;
+            font-size: 32px;
+            background: linear-gradient(to bottom, #ffbd00, #ff9000);
+            color: var(--dark-red);
+            border: 2px solid #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 6px 0px #b45309, 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.1s, box-shadow 0.1s;
+            z-index: 2;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .start-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px #b45309;
+        }
+
+        /* --- 2. Menu (9-Grid) --- */
+        .menu-layout {
+            padding: 40px;
+            height: 100%;
+            background-color: var(--paper-white);
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 4h2v2H5V5zm4 4h2v2H9V9z' fill='%23d90429' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-header h2 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 48px;
+            color: var(--dark-red);
+            margin: 0;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+        
+        .menu-header p {
+            color: #888;
+            font-size: 18px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            height: 80%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            /* Gold Border */
+            border: 2px solid var(--bronze-gold);
+            box-shadow: 0 4px 0px rgba(212, 163, 115, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 15px rgba(217, 4, 41, 0.2);
+        }
+
+        .subject-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Chinese Knot Decoration on Card */
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .subject-card.visited {
+            background-color: #f1f5f9;
+            opacity: 0.8;
+            filter: grayscale(0.8);
+            border-color: #cbd5e1;
+        }
+
+        .subject-card.visited::after {
+            content: '已領取'; /* Changed from DONE to Chinese */
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            color: var(--primary-red);
+            font-size: 40px;
+            border: 4px solid var(--primary-red);
+            padding: 5px 15px;
+            border-radius: 10px;
+            opacity: 0.8;
+            pointer-events: none;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .subject-icon {
+            font-size: 48px;
+            color: var(--dark-red);
+            margin-bottom: 10px;
+        }
+
+        .subject-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* --- 3. Question Layout --- */
+        .question-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            height: 100%;
+        }
+
+        .q-left-panel {
+            background-color: var(--dark-red);
+            color: var(--paper-white);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            /* Subtle Pattern */
+            background-image: radial-gradient(#800e13 15%, transparent 16%), radial-gradient(#800e13 15%, transparent 16%);
+            background-size: 20px 20px;
+        }
+        
+        /* Gold divider line */
+        .q-left-panel::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 4px;
+            background: var(--imperial-gold);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+
+        .subject-tag {
+            background-color: var(--imperial-gold);
+            color: var(--dark-red);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 25px;
+            font-size: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 2px solid #fff;
+        }
+
+        .question-text {
+            font-size: 38px;
+            line-height: 1.5;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .q-right-panel {
+            background-color: var(--paper-white);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 15px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .options-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 18px 25px;
+            text-align: left;
+            font-size: 22px;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.1s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            transform: scale(1);
+        }
+
+        .option-btn:hover:not(.disabled):not(.correct):not(.wrong) {
+            border-color: var(--primary-red);
+            background-color: #fff1f2; /* Light Pink */
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .option-btn:active:not(.disabled):not(.correct):not(.wrong) {
+            transform: scale(0.98);
+        }
+
+        .option-btn .opt-label {
+            font-weight: bold;
+            margin-right: 15px;
+            width: 30px;
+            color: var(--dark-red);
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* CORRECT STYLE - GOLD */
+        .option-btn.correct {
+            background: linear-gradient(to right, #fff, #fff8dc) !important;
+            border-color: var(--imperial-gold) !important;
+            color: #b45309 !important;
+            box-shadow: 0 0 15px rgba(255, 183, 3, 0.5);
+            transform: scale(1.03);
+            z-index: 5;
+        }
+        
+        .option-btn.correct::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            color: var(--imperial-gold);
+            font-size: 24px;
+        }
+
+        /* WRONG STYLE */
+        .option-btn.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #991b1b !important;
+            color: #991b1b !important;
+            opacity: 0.7;
+            animation: shake 0.4s ease-in-out;
+            cursor: not-allowed;
+        }
+
+        .option-btn.wrong::after {
+            content: '\f00d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            color: #991b1b;
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+        
+        .option-btn.disabled:not(.correct):not(.wrong) {
+            opacity: 0.5;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- Action Bar --- */
+        .action-bar {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .reveal-btn {
+            background-color: #4b5563;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .reveal-btn:hover {
+            background-color: #374151;
+        }
+
+        .nav-btn {
+            background-color: var(--dark-red);
+            color: var(--imperial-gold);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            border: 1px solid var(--imperial-gold);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* --- Explanation Box --- */
+        .explanation {
+            margin-top: 15px;
+            padding: 20px;
+            background-color: #fffbeb;
+            border: 2px solid var(--imperial-gold);
+            border-radius: 12px;
+            color: #78350f;
+            font-size: 18px;
+            line-height: 1.5;
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- SUCCESS OVERLAY (Red Envelope Theme) --- */
+        .success-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Red Envelope Color */
+            background: linear-gradient(135deg, #d90429, #9b2226); 
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            color: var(--imperial-gold);
+            text-align: center;
+            cursor: pointer;
+            border: 10px solid var(--imperial-gold);
+        }
+
+        .success-overlay.active {
+            display: flex;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+            filter: drop-shadow(0 4px 0 rgba(0,0,0,0.2));
+        }
+
+        .success-text {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 100px;
+            font-weight: 400;
+            margin: 0;
+            text-shadow: 2px 2px 0px #370617;
+        }
+
+        .success-sub {
+            font-size: 32px;
+            margin-top: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Sound Control --- */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(106, 4, 15, 0.8);
+            border: 2px solid var(--imperial-gold);
+            color: var(--imperial-gold);
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            background: var(--dark-red);
+        }
+
+        .sound-toggle.muted {
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+        
+        /* Lantern Decoration */
+        .lantern {
+            position: absolute;
+            top: -20px;
+            width: 80px;
+            height: 100px;
+            background: var(--primary-red);
+            border-radius: 10px;
+            z-index: 10;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-top: 8px solid #333;
+            border-bottom: 8px solid #333;
+        }
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 30px;
+            background: var(--imperial-gold);
+        }
+        .lantern.l1 { left: 50px; transform: rotate(5deg); animation: swing 3s ease-in-out infinite alternate;}
+        .lantern.l2 { right: 50px; transform: rotate(-5deg); animation: swing 3.5s ease-in-out infinite alternate;}
+
+        @keyframes swing {
+            from { transform: rotate(5deg); }
+            to { transform: rotate(-5deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sound Control Button -->
+    <div class="sound-toggle" id="soundBtn" onclick="SoundFX.toggle()" title="開關音效">
+        <i class="fa-solid fa-volume-high"></i>
+    </div>
+
+    <!-- Decorative Lanterns (Visible on screen outside slide container) -->
+    <!-- Note: In fullscreen projection these might be outside the frame, so we put them inside slides if we want them there, 
+         but here we can put them fixed on body for ambiance if aspect ratio allows, 
+         OR put them inside the slide container to ensure visibility. Let's put them inside Title Slide. -->
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container active" id="slide-title">
+        <div class="title-layout">
+            <div class="lantern l1">
+                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:gold; font-size:40px; font-family:'Ma Shan Zheng'">春</div>
+            </div>
+            <div class="lantern l2">
+                 <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:gold; font-size:40px; font-family:'Ma Shan Zheng'">福</div>
+            </div>
+
+            <div class="year-tag">2026 Year of the Horse</div> <!-- 2026 is Year of Horse -->
+            <i class="fa-solid fa-hospital" style="font-size: 60px; color: var(--imperial-gold); margin-bottom: 10px;"></i>
+            <h1 class="main-title">XXX 醫院 尾牙</h1>
+            <div class="sub-title">新春跨界知識王</div>
+            
+            <button class="start-btn" onclick="startQuiz()" onmouseenter="SoundFX.hover()">
+                <i class="fa-regular fa-calendar-check"></i> 龍馬精神 開運答題
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide 2: Menu Grid -->
+    <div class="slide-container" id="slide-menu">
+        <div class="menu-layout">
+            <div class="menu-header">
+                <h2>請翻牌選題</h2>
+                <p>點選紅包，挑戰 2026 尾牙大獎</p>
+            </div>
+            <div class="grid-container">
+                <!-- 1. Math -->
+                <div class="subject-card" id="card-math" onclick="goToSlide('q-math')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <div class="subject-name">數學課</div>
+                </div>
+                <!-- 2. Geo -->
+                <div class="subject-card" id="card-geo" onclick="goToSlide('q-geo')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <div class="subject-name">地理課</div>
+                </div>
+                <!-- 3. History -->
+                <div class="subject-card" id="card-hist" onclick="goToSlide('q-hist')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <div class="subject-name">歷史課</div>
+                </div>
+                <!-- 4. English -->
+                <div class="subject-card" id="card-eng" onclick="goToSlide('q-eng')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-language"></i></div>
+                    <div class="subject-name">英文課</div>
+                </div>
+                <!-- 5. Chem -->
+                <div class="subject-card" id="card-chem" onclick="goToSlide('q-chem')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-flask"></i></div>
+                    <div class="subject-name">化學課</div>
+                </div>
+                <!-- 6. Chinese -->
+                <div class="subject-card" id="card-chi" onclick="goToSlide('q-chi')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="subject-name">國文課</div>
+                </div>
+                <!-- 7. PE -->
+                <div class="subject-card" id="card-pe" onclick="goToSlide('q-pe')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-person-running"></i></div>
+                    <div class="subject-name">體育課</div>
+                </div>
+                <!-- 8. Music -->
+                <div class="subject-card" id="card-music" onclick="goToSlide('q-music')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-music"></i></div>
+                    <div class="subject-name">音樂課</div>
+                </div>
+                <!-- 9. Bio -->
+                <div class="subject-card" id="card-bio" onclick="goToSlide('q-bio')" onmouseenter="SoundFX.hover()">
+                    <div class="subject-icon"><i class="fa-solid fa-dna"></i></div>
+                    <div class="subject-name">生物課</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Slides Template -->
+    
+    <!-- Q1 Math -->
+    <div class="slide-container" id="q-math">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-calculator"></i> 數學課</div>
+                <div class="question-text">已知表定下班時間是 17:00，但在 16:59 分，護理站電話突然響起並送來一位 New PA。請問，此時該同仁心裡的「陰影面積」約為多少？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'math')"><span class="opt-label">A</span> 30 平方公分</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'math')"><span class="opt-label">B</span> 跟醫院大廳一樣大</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'math')"><span class="opt-label">C</span> 無法計算（趨近於無限大）</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'math')"><span class="opt-label">D</span> 零（因為已經麻痺了）</div>
+                </div>
+                <div class="explanation" id="exp-math">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(C)</strong><br>這是醫療人員最不想遇到的「壓線球」，數學公式算不出心中的無奈。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('math')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q2 Geo -->
+    <div class="slide-container" id="q-geo">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-earth-americas"></i> 地理課</div>
+                <div class="question-text">醫院地理中有一個神祕區域，特徵是「終年恆溫寒冷」、「沒有窗戶」、「進去後容易喪失時間感」，常被稱為醫院的百慕達三角洲。請問是哪裡？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'geo')"><span class="opt-label">A</span> 醫院餐廳</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'geo')"><span class="opt-label">B</span> 掛號櫃台</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'geo')"><span class="opt-label">C</span> 開刀房 (OR) 或 加護病房 (ICU)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'geo')"><span class="opt-label">D</span> 院長室</div>
+                </div>
+                <div class="explanation" id="exp-geo">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(C)</strong><br>因為裡面通常沒有對外窗，且冷氣極強，進去常常不知外面是白天還是黑夜。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('geo')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q3 History -->
+    <div class="slide-container" id="q-hist">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-landmark"></i> 歷史課</div>
+                <div class="question-text">醫院歷史悠久的迷信中，有一種「禁忌供品」，絕對嚴禁出現在值班室或護理站，否則將導致「歷史重演」（忙到翻過去）。請問是下列哪種水果？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'hist')"><span class="opt-label">A</span> 蘋果</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'hist')"><span class="opt-label">B</span> 鳳梨（旺旺來）</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'hist')"><span class="opt-label">C</span> 芭樂</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'hist')"><span class="opt-label">D</span> 橘子</div>
+                </div>
+                <div class="explanation" id="exp-hist">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(B)</strong><br>經典醫院迷信，「旺來」會讓病人旺旺來，絕對是值班大忌。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('hist')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q4 English -->
+    <div class="slide-container" id="q-eng">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-language"></i> 英文課</div>
+                <div class="question-text">一般社會大眾認知的 VIP 是 "Very Important Person"，但在醫院職場英文中，遇到難搞的 VIP 病人，大家私底下認為它的縮寫全是：</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'eng')"><span class="opt-label">A</span> Very Important Pig</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'eng')"><span class="opt-label">B</span> Very Irritating Patient</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'eng')"><span class="opt-label">C</span> Very Idle Person</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'eng')"><span class="opt-label">D</span> View Is Perfect</div>
+                </div>
+                <div class="explanation" id="exp-eng">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(B)</strong><br>Irritating 意指令人惱怒的。這是醫療人員的黑色幽默，通常 VIP 病人毛病特別多。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('eng')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q5 Chem -->
+    <div class="slide-container" id="q-chem">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-flask"></i> 化學課</div>
+                <div class="question-text">為了維持醫療人員的生命徵象與不睡著，他們的血液中必須長年維持高濃度的化學物質「C8H10N4O2」。請問這是什麼？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chem')"><span class="opt-label">A</span> 酒精 (Alcohol)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chem')"><span class="opt-label">B</span> 葡萄糖 (Glucose)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'chem')"><span class="opt-label">C</span> 咖啡因 (Caffeine)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chem')"><span class="opt-label">D</span> 珍珠奶茶</div>
+                </div>
+                <div class="explanation" id="exp-chem">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(C)</strong><br>沒有咖啡，醫院運作可能會癱瘓。這是醫護人員的續命水。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('chem')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q6 Chinese -->
+    <div class="slide-container" id="q-chi">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-pen-nib"></i> 國文課</div>
+                <div class="question-text">醫院流傳一種神祕的書法藝術，線條龍飛鳳舞，通常只有資深藥師和護理師看得懂，一般民眾視為天書。請問這種字體統稱為？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chi')"><span class="opt-label">A</span> 甲骨文</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chi')"><span class="opt-label">B</span> 狂草</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'chi')"><span class="opt-label">C</span> 醫師的手寫醫囑 (Doctor's Handwriting)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'chi')"><span class="opt-label">D</span> 符咒</div>
+                </div>
+                <div class="explanation" id="exp-chi">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(C)</strong><br>醫師寫字潦草是業界公認的「藝術」，能看懂的都是神人。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('chi')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q7 PE -->
+    <div class="slide-container" id="q-pe">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-person-running"></i> 體育課</div>
+                <div class="question-text">醫院運動會中，哪一項「極限耐力運動」是全體醫護人員每天上班都在被迫練習的？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'pe')"><span class="opt-label">A</span> 百米衝刺</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'pe')"><span class="opt-label">B</span> 長時間憋尿 (Bladder Endurance)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'pe')"><span class="opt-label">C</span> 舉重</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'pe')"><span class="opt-label">D</span> 競走</div>
+                </div>
+                <div class="explanation" id="exp-pe">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(B)</strong><br>忙起來連上廁所的時間都沒有，大家的膀胱都訓練有素（請多保重）。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('pe')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q8 Music -->
+    <div class="slide-container" id="q-music">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-music"></i> 音樂課</div>
+                <div class="question-text">哪一種聲音的音頻極高，容易造成聽覺創傷，甚至下班回家睡覺時還會產生「幻聽」？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'music')"><span class="opt-label">A</span> 救護車的鳴笛聲</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'music')"><span class="opt-label">B</span> 家屬的咆哮聲</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'music')"><span class="opt-label">C</span> 護士鈴 或 Monitor 警告聲</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'music')"><span class="opt-label">D</span> 院長的演講聲</div>
+                </div>
+                <div class="explanation" id="exp-music">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(C)</strong><br>這是所有護理人員的職業病與惡夢，那個「逼逼聲」揮之不去。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('music')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q9 Bio -->
+    <div class="slide-container" id="q-bio">
+        <div class="success-overlay" onclick="closeOverlay(this)">
+            <div class="success-icon"><i class="fa-solid fa-sack-dollar" style="color:#ffd700"></i></div>
+            <div class="success-text">恭喜發財</div>
+            <div class="success-sub">答對了！紅包拿來！</div>
+            <div style="margin-top:30px; font-size: 18px; opacity: 0.8; color: gold;">(點擊任意處關閉)</div>
+        </div>
+        <div class="question-layout">
+            <div class="q-left-panel">
+                <div class="subject-tag"><i class="fa-solid fa-dna"></i> 生物課</div>
+                <div class="question-text">醫院生態系中，有一種生物通常在「月初」和「月底」會變得面色蒼白、焦慮暴躁，並且瘋狂按計算機。請問是什麼生物？</div>
+            </div>
+            <div class="q-right-panel">
+                <div class="options-wrapper">
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'bio')"><span class="opt-label">A</span> 實習生 (Intern)</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, true, 'bio')"><span class="opt-label">B</span> 被評鑑或核對健保點數的 阿長/行政</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'bio')"><span class="opt-label">C</span> 剛開完刀的外科醫師</div>
+                    <div class="option-btn" onmouseenter="SoundFX.hover()" onclick="checkAnswer(this, false, 'bio')"><span class="opt-label">D</span> 等不到床位的病人</div>
+                </div>
+                <div class="explanation" id="exp-bio">
+                    <strong><i class="fa-solid fa-circle-info"></i> 解析：(B)</strong><br>只要遇到評鑑或算帳，就是醫院生物看起來最虛弱（或最兇猛）的時候。
+                </div>
+                <div class="action-bar">
+                    <button class="reveal-btn" onclick="revealAnswer('bio')"><i class="fa-solid fa-eye"></i> 顯示解答</button>
+                    <button class="nav-btn" onclick="goToSlide('slide-menu')" onmouseenter="SoundFX.hover()">回選題 <i class="fa-solid fa-border-all"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- IMPROVED SOUND ENGINE (Web Audio API) ---
+        const SoundFX = {
+            ctx: null,
+            enabled: true,
+            
+            init: function() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            // Basic Tone Generator
+            playTone: function(freq, type, duration, delay=0, vol=0.1) {
+                if (!this.enabled || !this.ctx) return;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                
+                // ADSR Envelope for smoother sound
+                const now = this.ctx.currentTime + delay;
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(vol, now + 0.05); // Attack
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration); // Decay
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.start(now);
+                osc.stop(now + duration + 0.1);
+            },
+
+            // "Super Victory" - Traditional Gong/Chime feel
+            correct: function() {
+                this.init();
+                // Pentatonic Scale (Chinese style)
+                const vol = 0.15;
+                // C5, D5, E5, G5, A5
+                this.playTone(523.25, 'triangle', 0.5, 0, vol);    
+                this.playTone(659.25, 'triangle', 0.5, 0.1, vol);  
+                this.playTone(783.99, 'triangle', 0.5, 0.2, vol);  
+                this.playTone(1046.50, 'sine', 0.8, 0.3, vol); 
+                
+                // Sparkling high notes
+                this.playTone(1318.51, 'sine', 0.1, 0.35, 0.05);
+                this.playTone(1567.98, 'sine', 0.1, 0.45, 0.05);
+            },
+
+            // "Game Show Buzzer" - Dissonant & Punchy
+            wrong: function() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                
+                // Low thud
+                const playBuzzer = (freq) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(freq - 30, this.ctx.currentTime + 0.3); // Pitch Drop
+                    
+                    gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.3);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.3);
+                };
+                
+                playBuzzer(100);
+                playBuzzer(105); // Detuned
+            },
+
+            // "Pop" - Subtle Hover Sound (Wooden Block sound)
+            hover: function() {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.05);
+                
+                gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.05);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            },
+            
+            toggle: function() {
+                this.enabled = !this.enabled;
+                const btn = document.getElementById('soundBtn');
+                if (this.enabled) {
+                    btn.classList.remove('muted');
+                    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                } else {
+                    btn.classList.add('muted');
+                    btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                }
+            }
+        };
+
+        // Initialize Audio context on first user interaction
+        function startQuiz() {
+            SoundFX.init();
+            goToSlide('slide-menu');
+        }
+
+        // Slide Navigation Logic
+        function goToSlide(slideId) {
+            const slides = document.querySelectorAll('.slide-container');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(slideId).classList.add('active');
+        }
+
+        // --- IMPROVED GAME LOGIC (Allow Retry) ---
+        function checkAnswer(btnElement, isCorrect, subjectId) {
+            const parent = btnElement.parentElement;
+            const container = document.getElementById('q-' + subjectId);
+            
+            // 1. If Correct answer is already found (Game Over for this slide), do nothing
+            if (parent.querySelector('.option-btn.correct')) {
+                return;
+            }
+
+            // 2. If this specific button was already clicked (and is wrong), do nothing
+            if (btnElement.classList.contains('wrong')) {
+                return; 
+            }
+
+            if (isCorrect) {
+                // --- CORRECT ---
+                SoundFX.correct();
+
+                btnElement.classList.add('correct');
+                const card = document.getElementById('card-' + subjectId);
+                if(card) card.classList.add('visited');
+                
+                // Show Success Overlay
+                const overlay = container.querySelector('.success-overlay');
+                if(overlay) {
+                    overlay.classList.add('active');
+                    setTimeout(() => {
+                        if(overlay.classList.contains('active')) {
+                            overlay.classList.remove('active');
+                        }
+                    }, 2500);
+                }
+                
+                showExplanation(subjectId);
+
+                // Disable ALL siblings now (End of round)
+                const siblings = parent.querySelectorAll('.option-btn');
+                siblings.forEach(btn => btn.classList.add('disabled'));
+
+            } else {
+                // --- WRONG ---
+                SoundFX.wrong();
+                
+                btnElement.classList.add('wrong');
+                // We DO NOT disable siblings here, allowing the user to try again.
+            }
+        }
+
+        // Host Reveal Button Logic
+        function revealAnswer(subjectId) {
+            const container = document.getElementById('q-' + subjectId);
+            const parent = container.querySelector('.options-wrapper');
+            const explanation = document.getElementById('exp-' + subjectId);
+
+            // Find correct button and highlight it
+            const correctBtn = Array.from(parent.children).find(child => child.getAttribute('onclick')?.includes('true'));
+            if (correctBtn) {
+                if(!correctBtn.classList.contains('correct')){
+                     SoundFX.correct();
+                }
+                correctBtn.classList.add('correct');
+            }
+
+            // Disable all buttons
+            const siblings = parent.querySelectorAll('.option-btn');
+            siblings.forEach(btn => btn.classList.add('disabled'));
+
+            // Show Explanation
+            showExplanation(subjectId);
+            
+            // Mark as visited in menu
+            const card = document.getElementById('card-' + subjectId);
+            if(card) card.classList.add('visited');
+        }
+
+        function showExplanation(subjectId) {
+            const expBox = document.getElementById('exp-' + subjectId);
+            if (expBox) expBox.classList.add('show');
+        }
+
+        function closeOverlay(overlayElement) {
+            if(overlayElement) overlayElement.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
