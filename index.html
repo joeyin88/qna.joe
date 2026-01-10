@@ -1007,9 +1007,9 @@
 
     <script>
         // --- BACKGROUND MUSIC CONFIG ---
-        const bgMusic = new Audio('https://joeyin88.github.io/qna.joe/mu.jinz23s.m4a');
+        const bgMusic = new Audio('https://joeyin88.github.io/qna.joe//mu.jinz23s.m4a');
         bgMusic.loop = true;
-        bgMusic.volume = 0.2; // 背景音樂預設音量
+        bgMusic.volume = 0.3; // 背景音樂預設音量
 
         // --- IMPROVED SOUND ENGINE (Web Audio API) ---
         const SoundFX = {
@@ -1143,14 +1143,20 @@
             });
             document.getElementById(slideId).classList.add('active');
 
-            // --- Start Music Logic ---
-            // Play music when entering any question (id starts with 'q-')
+            // --- Music Control Logic ---
+            // Play music ONLY when entering a question slide (id starts with 'q-')
             if (slideId.startsWith('q-')) {
-                // Only start if it's not already playing
+                // Try to play if paused
                 if (bgMusic.paused) {
                     bgMusic.play().catch(error => {
                         console.log("Background music play failed (interaction required):", error);
                     });
+                }
+            } else {
+                // Stop/Pause music when leaving question slides (e.g. back to menu)
+                if (!bgMusic.paused) {
+                    bgMusic.pause();
+                    bgMusic.currentTime = 0; // Reset track to beginning
                 }
             }
         }
@@ -1242,6 +1248,3 @@
     </script>
 </body>
 </html>
-
-
-
